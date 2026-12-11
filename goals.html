@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head><meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Digital Detox | الأهداف</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+    <script>location.replace("index.html?page=goals")</script></head>
+    <body data-page="goals">
+        <div class="app">
+            <aside class="sidebar">
+                <a class="brand" href="index.html"><span class="brand-mark">◉</span><strong>Digital Detox</strong></a>
+                <nav><a class="nav-link" href="index.html" data-nav="home"><span>⌂</span><b data-i18n="home">الرئيسية</b></a>
+                    <a class="nav-link" href="tracker.html" data-nav="tracker"><span>◷</span><b data-i18n="tracker">وقت الشاشة</b></a>
+                    <a class="nav-link" href="goals.html" data-nav="goals"><span>◎</span><b data-i18n="goals">الأهداف</b></a>
+                    <a class="nav-link" href="challenges.html" data-nav="challenges"><span>✦</span><b data-i18n="challenges">التحديات</b></a>
+                    <a class="nav-link" href="statistics.html" data-nav="statistics"><span>▥</span><b data-i18n="statistics">الإحصائيات</b></a>
+                    <a class="nav-link" href="how-to.html" data-nav="howto"><span>ⓘ</span><b data-i18n="howToNav">كيفية الاستخدام</b></a>
+                </nav><div class="sidebar-note">
+                    <span>🌱</span>
+                    <p data-i18n="sidebarNote">خطوات صغيرة بتعمل فرق كبير.</p>
+                </div>
+                <div class="sidebar-foot">Digital Detox <span>•</span> v2.0</div>
+            </aside>
+            <main class="main"><header class="topbar">
+                <div>
+                    <p class="eyebrow" data-i18n="goalLabel">هدفك</p>
+                    <h1 data-i18n="goalsTitle">الأهداف اليومية</h1>
+                </div>
+                <button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">English</button>
+            </header>
+            <section class="page-intro">
+                <h2 data-i18n="goalIntro">اختار هدفًا واقعيًا يناسب يومك</h2>
+                <p class="muted" data-i18n="goalIntroText">ابدأ بخطوة بسيطة، وقلل وقت الترفيه تدريجيًا بدل التغيير المفاجئ.</p>
+            </section>
+            <section class="card">
+                <h2 data-i18n="setGoal">حدد هدفك اليومي</h2>
+                <p class="muted" data-i18n="goalDescription">اختار أقصى وقت للشاشة اللي عايز تستهدفه كل يوم.</p>
+                <form id="goalForm" class="form-grid goal-form">
+                    <div>
+                        <label for="goalInput" data-i18n="goalHoursLabel">الهدف بالساعات</label>
+                        <input id="goalInput" type="number" min="0.5" max="24" step="0.5" required>
+                    </div>
+                    <div class="form-action">
+                        <button class="primary-button" type="submit" data-i18n="saveGoal">احفظ الهدف</button>
+                    </div>
+                </form>
+                <p class="message" id="goalMessage" aria-live="polite"></p>
+            </section><section class="card"><div class="section-heading compact">
+                <div>
+                    <p class="eyebrow" data-i18n="yourProgress">تقدمك النهارده</p>
+                    <h2 data-i18n="goalProgress">التقدم نحو الهدف</h2>
+                </div>
+                <strong id="goalPercent">٠٪</strong>
+            </div>
+            <p class="total-time"><span data-i18n="screenToday">وقت الشاشة النهارده</span>: <strong id="goalTime">٠ د</strong></p>
+            <p class="total-time"><span data-i18n="dailyGoal">هدفك اليومي</span>: <strong id="goalDisplay">٣ س</strong></p>
+            <div class="progress large"><span id="goalBar"></span></div><p class="muted" id="goalProgressText"></p>
+        </section>
+        <aside class="tip-box">
+            <span>💡</span>
+            <p data-i18n="goalTip">نصيحة: خلي هدفك مناسبًا لروتينك، وافتكر إن وقت الدراسة أو التواصل المفيد مش زي التصفح بلا هدف.</p>
+        </aside>
+    </main>
+</div>
+</body>
+</html>

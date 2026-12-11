@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6658d3"><title>Digital Detox | الرئيسية</title>
+  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body data-page="home">
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark">◉</span><strong>Digital Detox</strong></a>
+    <nav>
+      <a class="nav-link" href="index.html" data-nav="home"><span>⌂</span><b data-i18n="home">الرئيسية</b></a>
+      <a class="nav-link" href="tracker.html" data-nav="tracker"><span>◷</span><b data-i18n="tracker">وقت الشاشة</b></a>
+      <a class="nav-link" href="goals.html" data-nav="goals"><span>◎</span><b data-i18n="goals">الأهداف</b></a>
+      <a class="nav-link" href="challenges.html" data-nav="challenges"><span>✦</span><b data-i18n="challenges">التحديات</b></a>
+      <a class="nav-link" href="statistics.html" data-nav="statistics"><span>▥</span><b data-i18n="statistics">الإحصائيات</b></a>
+      <a class="nav-link" href="how-to.html" data-nav="howto"><span>ⓘ</span><b data-i18n="howToNav">كيفية الاستخدام</b></a>
+    </nav>
+    <div class="sidebar-note"><span>🌱</span><p data-i18n="sidebarNote">خطوات صغيرة بتعمل فرق كبير.</p></div>
+    <div class="sidebar-foot">Digital Detox <span>•</span> v2.0</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" data-i18n="welcome">مساحتك الرقمية الهادئة</p><h1 data-i18n="greeting">أهلًا بيك 👋</h1></div><button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">English</button></header>
+    <section class="hero"><div><p class="eyebrow" data-i18n="today">متابعة النهارده</p><h2 data-i18n="introTitle">افسح مكان للحاجات المهمة.</h2><p data-i18n="introText">تصفح أقل شوية، وحياة أكتر شوية.</p><a class="primary-link" href="tracker.html" data-i18n="startTracking">ابدأ متابعة وقتك ←</a></div><div class="hero-art">🌿<span>⏳</span></div></section>
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="overview">نظرة عامة</p><h2 data-i18n="todaySummary">ملخص النهارده</h2></div><span class="date-chip" id="todayDate"></span></div>
+    <section class="stats-grid">
+      <article class="card stat-card"><div class="stat-icon lilac">◷</div><p data-i18n="screenToday">وقت الشاشة النهارده</p><strong id="homeTime">٠ د</strong><small data-i18n="loggedManually">الوقت المسجل يدويًا</small></article>
+      <article class="card stat-card"><div class="stat-icon mint">◎</div><p data-i18n="dailyGoal">هدفك اليومي</p><strong id="homeGoal">٣ س</strong><small data-i18n="yourTarget">الهدف اللي حددته</small></article>
+      <article class="card stat-card"><div class="stat-icon peach">✦</div><p data-i18n="points">نقاطك</p><strong id="homePoints">٠</strong><small data-i18n="earnedPoints">نقاط من التحديات المكتملة</small></article>
+    </section>
+    <section class="content-grid">
+      <article class="card progress-card"><div class="section-heading compact"><div><p class="eyebrow" data-i18n="dailyProgress">تقدمك اليومي</p><h2 data-i18n="goalProgress">التقدم نحو الهدف</h2></div><strong id="homeProgress">٠٪</strong></div><div class="progress large"><span id="homeBar"></span></div><p class="muted" id="homeProgressText"></p><a class="text-link" href="goals.html" data-i18n="editGoal">عدّل هدفك اليومي ←</a></article>
+      <article class="card reminder-card"><div class="section-heading compact"><div><p class="eyebrow" data-i18n="gentleReminder">تذكير لطيف</p><h2 data-i18n="takeBreak">خد استراحة من الشاشة</h2></div><span class="round-icon">🔔</span></div><p class="muted" data-i18n="reminderDescription">فعّل التذكيرات عشان تفتكر تبعد عن الشاشة وتتحرك شوية.</p><div class="reminder-controls"><label class="switch-label"><input type="checkbox" id="reminderToggle"><span class="switch"></span><span data-i18n="enableReminders">تفعيل التذكيرات</span></label><select id="reminderInterval" aria-label="الفاصل الزمني للتذكير" data-i18n-aria="intervalLabel"><option value="30">30 دقيقة</option><option value="60" selected>60 دقيقة</option><option value="90">90 دقيقة</option></select></div><p class="tiny muted" id="reminderStatus" aria-live="polite"></p></article>
+    </section>
+    <section class="card activities-card"><div class="section-heading compact"><div><p class="eyebrow" data-i18n="offlineLife">بعيدًا عن الشاشة</p><h2 data-i18n="healthyIdeas">أفكار لأنشطة صحية</h2></div><span class="pill" data-i18n="tryOne">جرّب واحدة النهارده</span></div><div class="activity-grid"><div class="activity"><span>📚</span><b data-i18n="reading">اقرأ 10 صفحات</b></div><div class="activity"><span>🚶</span><b data-i18n="walk">امشِ لمدة 20 دقيقة</b></div><div class="activity"><span>🎨</span><b data-i18n="creative">جرّب هواية إبداعية</b></div><div class="activity"><span>👨‍👩‍👧</span><b data-i18n="family">اقضِ وقتًا مع العائلة</b></div></div></section>
+    <footer class="footer-note" data-i18n="prototypeNote">نسخة تجريبية: أدخل وقت استخدامك بنفسك. لا يتم جمع بيانات من جهازك تلقائيًا.</footer>
+  </main>
+</div>
+<div id="pageTemplates" hidden><template id="page-template-tracker">
+
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" data-i18n="trackerLabel">متابعة الوقت</p>
+                    <h1 data-i18n="trackerTitle">وقت الشاشة</h1>
+                </div>
+
+                <button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">
+                    English
+                </button>
+            </header>
+
+            <section class="page-intro">
+                <h2 data-i18n="trackHeading">خليك واعي بوقتك الرقمي</h2>
+
+                <p class="muted" data-i18n="trackerDescription">
+                    سجّل الوقت اللي استخدمته على أجهزتك النهارده.
+                </p>
+            </section>
+
+            <section class="card">
+
+                <div class="section-heading compact">
+                    <div>
+                        <p class="eyebrow" data-i18n="newEntry">تسجيل جديد</p>
+                        <h2 data-i18n="logScreenTime">سجل وقت الشاشة</h2>
+                    </div>
+
+                    <span class="round-icon">⏱️</span>
+                </div>
+
+                <form id="timeForm" class="form-grid">
+
+                    <div>
+                        <label for="deviceInput" data-i18n="deviceLabel">
+                            الجهاز
+                        </label>
+
+                        <select id="deviceInput">
+                            <option value="phone" data-i18n="phone">موبايل</option>
+                            <option value="tablet" data-i18n="tablet">تابلت</option>
+                            <option value="computer" data-i18n="computer">كمبيوتر</option>
+                            <option value="other" data-i18n="other">جهاز آخر</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="categoryInput" data-i18n="categoryLabel">
+                            نوع الاستخدام
+                        </label>
+
+                        <select id="categoryInput">
+                            <option value="social" data-i18n="social">سوشيال ميديا</option>
+                            <option value="games" data-i18n="games">ألعاب</option>
+                            <option value="video" data-i18n="video">فيديو ومشاهدة</option>
+                            <option value="study" data-i18n="study">دراسة</option>
+                            <option value="otherUse" data-i18n="otherUse">استخدام آخر</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="minutesInput" data-i18n="minutesLabel">
+                            عدد الدقائق
+                        </label>
+
+                        <input
+                            id="minutesInput"
+                            type="number"
+                            min="1"
+                            max="1440"
+                            placeholder="مثال: 45"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-action">
+                        <button class="primary-button" type="submit" data-i18n="addTime">
+                            أضف الوقت
+                        </button>
+                    </div>
+
+                </form>
+
+                <p class="message" id="trackerMessage" aria-live="polite"></p>
+
+            </section>
+
+            <section class="cards two-cards">
+
+                <article class="card mini-stat">
+                    <p data-i18n="totalToday">الإجمالي النهارده</p>
+                    <strong id="trackerTotal">٠ د</strong>
+                </article>
+
+                <article class="card mini-stat">
+                    <p data-i18n="entriesToday">عدد التسجيلات</p>
+                    <strong id="entryCount">٠</strong>
+                </article>
+
+            </section>
+
+            <section class="card">
+
+                <div class="section-heading compact">
+                    <h2 data-i18n="todaysEntries">تسجيلات النهارده</h2>
+
+                    <button class="small-button ghost" id="clearToday" type="button" data-i18n="clearEntries">
+                        مسح تسجيلات اليوم
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th data-i18n="deviceLabel">الجهاز</th>
+                                <th data-i18n="categoryLabel">نوع الاستخدام</th>
+                                <th data-i18n="duration">المدة</th>
+                                <th data-i18n="action">إجراء</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="entryList">
+                            <tr>
+                                <td colspan="4" class="empty-cell">
+                                    لا توجد تسجيلات بعد.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+            <p class="footer-note" data-i18n="manualNote">
+                مهم: التسجيل يدوي في هذا النموذج التجريبي، ولا يقرأ استخدام الجهاز تلقائيًا.
+            </p>
+
+        
+</template>
+<template id="page-template-goals">
+<header class="topbar">
+                <div>
+                    <p class="eyebrow" data-i18n="goalLabel">هدفك</p>
+                    <h1 data-i18n="goalsTitle">الأهداف اليومية</h1>
+                </div>
+                <button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">English</button>
+            </header>
+            <section class="page-intro">
+                <h2 data-i18n="goalIntro">اختار هدفًا واقعيًا يناسب يومك</h2>
+                <p class="muted" data-i18n="goalIntroText">ابدأ بخطوة بسيطة، وقلل وقت الترفيه تدريجيًا بدل التغيير المفاجئ.</p>
+            </section>
+            <section class="card">
+                <h2 data-i18n="setGoal">حدد هدفك اليومي</h2>
+                <p class="muted" data-i18n="goalDescription">اختار أقصى وقت للشاشة اللي عايز تستهدفه كل يوم.</p>
+                <form id="goalForm" class="form-grid goal-form">
+                    <div>
+                        <label for="goalInput" data-i18n="goalHoursLabel">الهدف بالساعات</label>
+                        <input id="goalInput" type="number" min="0.5" max="24" step="0.5" required>
+                    </div>
+                    <div class="form-action">
+                        <button class="primary-button" type="submit" data-i18n="saveGoal">احفظ الهدف</button>
+                    </div>
+                </form>
+                <p class="message" id="goalMessage" aria-live="polite"></p>
+            </section><section class="card"><div class="section-heading compact">
+                <div>
+                    <p class="eyebrow" data-i18n="yourProgress">تقدمك النهارده</p>
+                    <h2 data-i18n="goalProgress">التقدم نحو الهدف</h2>
+                </div>
+                <strong id="goalPercent">٠٪</strong>
+            </div>
+            <p class="total-time"><span data-i18n="screenToday">وقت الشاشة النهارده</span>: <strong id="goalTime">٠ د</strong></p>
+            <p class="total-time"><span data-i18n="dailyGoal">هدفك اليومي</span>: <strong id="goalDisplay">٣ س</strong></p>
+            <div class="progress large"><span id="goalBar"></span></div><p class="muted" id="goalProgressText"></p>
+        </section>
+        <aside class="tip-box">
+            <span>💡</span>
+            <p data-i18n="goalTip">نصيحة: خلي هدفك مناسبًا لروتينك، وافتكر إن وقت الدراسة أو التواصل المفيد مش زي التصفح بلا هدف.</p>
+        </aside>
+    
+</template>
+<template id="page-template-challenges">
+
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow" data-i18n="challengeLabel">خطوة صغيرة</p>
+                        <h1 data-i18n="challengesTitle">التحديات</h1>
+                    </div>
+                    <button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">English</button>
+                </header>
+                <section class="page-intro">
+                    <h2 data-i18n="challengeIntro">حوّل العادات الصحية لإنجازات ممتعة</h2>
+                    <p class="muted" data-i18n="challengeIntroText">كل تحدٍّ تكمّله يضيف نقاطًا لرصيدك.</p>
+                </section>
+                <section class="reward-banner">
+                    <div>
+                        <p class="eyebrow" data-i18n="yourRewards">مكافآتك</p>
+                        <h2><span id="challengePoints">٠</span> <small data-i18n="points">نقطة</small></h2>
+                        <p data-i18n="keepGoing">استمر، كل خطوة بتفرق!</p></div><div class="trophy">🏆
+
+                        </div></section><section class="section-heading">
+                            <div><p class="eyebrow" data-i18n="dailyMissions">مهام اليوم</p>
+                                <h2 data-i18n="chooseChallenge">اختار تحديًا وابدأ</h2>
+                            </div>
+                        </section>
+                        <section class="challenge-grid" id="challengeList"></section>
+                        <p class="footer-note" data-i18n="challengeNote">يمكن إكمال كل تحدٍّ مرة واحدة يوميًا للحصول على نقاطه.</p>
+                    
+</template>
+<template id="page-template-statistics">
+
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" data-i18n="overview">
+                        نظرة عامة
+                    </p>
+
+                    <h1 data-i18n="statistics">
+                        الإحصائيات
+                    </h1>
+                </div>
+
+                <button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">
+                    English
+                </button>
+            </header>
+
+            <!-- Page Introduction -->
+            <section class="page-intro">
+                <h2 data-i18n="statsIntro">
+                    شوف تقدمك يومًا بعد يوم
+                </h2>
+
+                <p class="muted" data-i18n="statsIntroText">
+                    تابع وقت الشاشة والتحديات عشان تعرف إيه اللي بيتحسن.
+                </p>
+            </section>
+
+            <!-- Statistics Cards -->
+            <section class="stats-grid stats-stack">
+
+                <article class="card stat-card">
+                    <p data-i18n="weekTotal">
+                        إجمالي وقت الشاشة هذا الأسبوع
+                    </p>
+
+                    <strong id="weekTotal">٠ د</strong>
+                </article>
+
+                <article class="card stat-card">
+                    <p data-i18n="averageDaily">
+                        المتوسط اليومي
+                    </p>
+
+                    <strong id="weekAverage">٠ د</strong>
+                </article>
+
+                <article class="card stat-card">
+                    <p data-i18n="completedChallenges">
+                        التحديات المكتملة
+                    </p>
+
+                    <strong id="weekChallenges">٠</strong>
+                </article>
+
+            </section>
+
+            <!-- Weekly Chart -->
+            <section class="card">
+
+                <div class="section-heading compact">
+                    <div>
+                        <p class="eyebrow" data-i18n="lastSevenDays">
+                            آخر 7 أيام
+                        </p>
+
+                        <h2 data-i18n="weeklyScreenTime">
+                            وقت الشاشة الأسبوعي
+                        </h2>
+                    </div>
+
+                    <span class="pill" data-i18n="minutes">
+                        بالدقائق
+                    </span>
+                </div>
+
+                <div
+                    class="chart"
+                    id="weeklyChart"
+                    role="img"
+                    aria-label="Weekly screen time chart">
+                </div>
+
+                <div class="chart-legend">
+                    <span>
+                        <i></i>
+                        <span data-i18n="screenTime">وقت الشاشة</span>
+                    </span>
+                </div>
+
+            </section>
+
+            <!-- Success Measures and Today Summary -->
+            <section class="content-grid">
+
+                <article class="card">
+                    <h2 data-i18n="successMeasures">
+                        إزاي نقيس نجاح التطبيق؟
+                    </h2>
+
+                    <ul class="check-list">
+                        <li data-i18n="measureOne">
+                            انخفاض متوسط وقت الاستخدام الترفيهي بمرور الوقت.
+                        </li>
+
+                        <li data-i18n="measureTwo">
+                            زيادة عدد الأيام التي يحقق فيها المستخدم هدفه.
+                        </li>
+
+                        <li data-i18n="measureThree">
+                            زيادة المشاركة في التحديات الصحية.
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h2 data-i18n="todaySummary">
+                        ملخص النهارده
+                    </h2>
+
+                    <p class="total-time">
+                        <span data-i18n="screenToday">
+                            وقت الشاشة النهارده
+                        </span>:
+
+                        <strong id="statsToday">٠ د</strong>
+                    </p>
+
+                    <p class="total-time">
+                        <span data-i18n="todayEntries">
+                            عدد التسجيلات
+                        </span>:
+
+                        <strong id="statsEntries">٠</strong>
+                    </p>
+
+                    <p class="total-time">
+                        <span data-i18n="points">
+                            النقاط
+                        </span>:
+
+                        <strong id="statsPoints">٠</strong>
+                    </p>
+                </article>
+
+            </section>
+
+            <p class="footer-note" data-i18n="statsNote">
+                البيانات محفوظة على هذا الجهاز والمتصفح.
+            </p>
+
+        
+</template>
+<template id="page-template-howto">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" data-i18n="guideEyebrow">دليل التطبيق</p>
+                    <h1 data-i18n="howToTitle">كيفية استخدام التطبيق</h1>
+                </div>
+                <button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">English</button></header>
+                <div class="page-intro">
+                    <p class="muted" data-i18n="howToIntro">اتبع الخطوات التالية للاستفادة من خصائص Digital Detox.</p>
+                </div>
+                <section class="card"><ol class="check-list">
+                    <li><b data-i18n="step1Title">افتح التطبيق</b><p class="muted" data-i18n="step1Text">افتح ملف index.html في المتصفح لعرض الصفحة الرئيسية.</p></li>
+                    <li><b data-i18n="step2Title">اختر اللغة</b><p class="muted" data-i18n="step2Text">اضغط على زر English أو العربية أعلى الصفحة للتبديل بين اللغتين. سيظل اختيارك محفوظًا أثناء التنقل.</p></li>
+                    <li><b data-i18n="step3Title">تابع الصفحة الرئيسية</b><p class="muted" data-i18n="step3Text">راجع ملخص وقت الشاشة والهدف اليومي والنقاط والتذكيرات والأفكار الصحية.</p></li>
+                    <li><b data-i18n="step4Title">سجّل وقت الشاشة</b><p class="muted" data-i18n="step4Text">من صفحة وقت الشاشة اختر الجهاز ونوع الاستخدام، واكتب عدد الدقائق ثم اضغط أضف الوقت.</p></li>
+                    <li><b data-i18n="step5Title">حدد هدفك اليومي</b><p class="muted" data-i18n="step5Text">من صفحة الأهداف اختر عدد الساعات المناسب لك ثم احفظ الهدف لمتابعة تقدمك.</p></li>
+                    <li><b data-i18n="step6Title">أكمل التحديات</b><p class="muted" data-i18n="step6Text">اختر تحديًا صحيًا من صفحة التحديات وأكمله لتحصل على النقاط.</p></li>
+                    <li><b data-i18n="step7Title">راجع الإحصائيات</b><p class="muted" data-i18n="step7Text">افتح صفحة الإحصائيات لمراجعة وقت الشاشة والتحديات خلال آخر سبعة أيام.</p></li>
+                    <li><b data-i18n="step8Title">استمر في التحسن</b><p class="muted" data-i18n="step8Text">استخدم البيانات لملاحظة تقدمك، وحاول بناء عادات متوازنة يومًا بعد يوم.</p></li>
+                </ol>
+            </section>
+            <section class="tip-box"><span>ℹ️</span>
+                <p data-i18n="howToNote">ملاحظة: هذا نموذج تجريبي؛ يتم إدخال وقت الشاشة يدويًا، وتُحفظ البيانات في نفس المتصفح والجهاز. لا يقرأ التطبيق استخدام الجهاز تلقائيًا.</p>
+            </section>
+        
+</template>
+<template id="page-template-home">
+
+    <header class="topbar"><div><p class="eyebrow" data-i18n="welcome">مساحتك الرقمية الهادئة</p><h1 data-i18n="greeting">أهلًا بيك 👋</h1></div><button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">English</button></header>
+    <section class="hero"><div><p class="eyebrow" data-i18n="today">متابعة النهارده</p><h2 data-i18n="introTitle">افسح مكان للحاجات المهمة.</h2><p data-i18n="introText">تصفح أقل شوية، وحياة أكتر شوية.</p><a class="primary-link" href="tracker.html" data-i18n="startTracking">ابدأ متابعة وقتك ←</a></div><div class="hero-art">🌿<span>⏳</span></div></section>
+    <div class="section-heading"><div><p class="eyebrow" data-i18n="overview">نظرة عامة</p><h2 data-i18n="todaySummary">ملخص النهارده</h2></div><span class="date-chip" id="todayDate"></span></div>
+    <section class="stats-grid">
+      <article class="card stat-card"><div class="stat-icon lilac">◷</div><p data-i18n="screenToday">وقت الشاشة النهارده</p><strong id="homeTime">٠ د</strong><small data-i18n="loggedManually">الوقت المسجل يدويًا</small></article>
+      <article class="card stat-card"><div class="stat-icon mint">◎</div><p data-i18n="dailyGoal">هدفك اليومي</p><strong id="homeGoal">٣ س</strong><small data-i18n="yourTarget">الهدف اللي حددته</small></article>
+      <article class="card stat-card"><div class="stat-icon peach">✦</div><p data-i18n="points">نقاطك</p><strong id="homePoints">٠</strong><small data-i18n="earnedPoints">نقاط من التحديات المكتملة</small></article>
+    </section>
+    <section class="content-grid">
+      <article class="card progress-card"><div class="section-heading compact"><div><p class="eyebrow" data-i18n="dailyProgress">تقدمك اليومي</p><h2 data-i18n="goalProgress">التقدم نحو الهدف</h2></div><strong id="homeProgress">٠٪</strong></div><div class="progress large"><span id="homeBar"></span></div><p class="muted" id="homeProgressText"></p><a class="text-link" href="goals.html" data-i18n="editGoal">عدّل هدفك اليومي ←</a></article>
+      <article class="card reminder-card"><div class="section-heading compact"><div><p class="eyebrow" data-i18n="gentleReminder">تذكير لطيف</p><h2 data-i18n="takeBreak">خد استراحة من الشاشة</h2></div><span class="round-icon">🔔</span></div><p class="muted" data-i18n="reminderDescription">فعّل التذكيرات عشان تفتكر تبعد عن الشاشة وتتحرك شوية.</p><div class="reminder-controls"><label class="switch-label"><input type="checkbox" id="reminderToggle"><span class="switch"></span><span data-i18n="enableReminders">تفعيل التذكيرات</span></label><select id="reminderInterval" aria-label="الفاصل الزمني للتذكير" data-i18n-aria="intervalLabel"><option value="30">30 دقيقة</option><option value="60" selected>60 دقيقة</option><option value="90">90 دقيقة</option></select></div><p class="tiny muted" id="reminderStatus" aria-live="polite"></p></article>
+    </section>
+    <section class="card activities-card"><div class="section-heading compact"><div><p class="eyebrow" data-i18n="offlineLife">بعيدًا عن الشاشة</p><h2 data-i18n="healthyIdeas">أفكار لأنشطة صحية</h2></div><span class="pill" data-i18n="tryOne">جرّب واحدة النهارده</span></div><div class="activity-grid"><div class="activity"><span>📚</span><b data-i18n="reading">اقرأ 10 صفحات</b></div><div class="activity"><span>🚶</span><b data-i18n="walk">امشِ لمدة 20 دقيقة</b></div><div class="activity"><span>🎨</span><b data-i18n="creative">جرّب هواية إبداعية</b></div><div class="activity"><span>👨‍👩‍👧</span><b data-i18n="family">اقضِ وقتًا مع العائلة</b></div></div></section>
+    <footer class="footer-note" data-i18n="prototypeNote">نسخة تجريبية: أدخل وقت استخدامك بنفسك. لا يتم جمع بيانات من جهازك تلقائيًا.</footer>
+  
+</template>
+</div></body></html>

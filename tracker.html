@@ -1,0 +1,214 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Digital Detox | وقت الشاشة</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+<script>location.replace("index.html?page=tracker")</script></head>
+
+<body data-page="tracker">
+
+    <div class="app">
+
+        <aside class="sidebar">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">◉</span>
+                <strong>Digital Detox</strong>
+            </a>
+
+            <nav>
+                <a class="nav-link" href="index.html" data-nav="home">
+                    <span>⌂</span>
+                    <b data-i18n="home">الرئيسية</b>
+                </a>
+
+                <a class="nav-link" href="tracker.html" data-nav="tracker">
+                    <span>◷</span>
+                    <b data-i18n="tracker">وقت الشاشة</b>
+                </a>
+
+                <a class="nav-link" href="goals.html" data-nav="goals">
+                    <span>◎</span>
+                    <b data-i18n="goals">الأهداف</b>
+                </a>
+
+                <a class="nav-link" href="challenges.html" data-nav="challenges">
+                    <span>✦</span>
+                    <b data-i18n="challenges">التحديات</b>
+                </a>
+
+                <a class="nav-link" href="statistics.html" data-nav="statistics">
+                    <span>▥</span>
+                    <b data-i18n="statistics">الإحصائيات</b>
+                </a>
+                <a class="nav-link" href="how-to.html" data-nav="howto">
+                    <span>ⓘ</span>
+                    <b data-i18n="howToNav">كيفية الاستخدام</b>
+                </a>
+            </nav>
+
+            <div class="sidebar-note">
+                <span>🌱</span>
+                <p data-i18n="sidebarNote">خطوات صغيرة بتعمل فرق كبير.</p>
+            </div>
+
+            <div class="sidebar-foot">
+                Digital Detox <span>•</span> v2.0
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" data-i18n="trackerLabel">متابعة الوقت</p>
+                    <h1 data-i18n="trackerTitle">وقت الشاشة</h1>
+                </div>
+
+                <button class="theme-button" id="themeButton" type="button" aria-pressed="false">🌙 الوضع الداكن</button>
+                <button class="language-button" id="languageButton">
+                    English
+                </button>
+            </header>
+
+            <section class="page-intro">
+                <h2 data-i18n="trackHeading">خليك واعي بوقتك الرقمي</h2>
+
+                <p class="muted" data-i18n="trackerDescription">
+                    سجّل الوقت اللي استخدمته على أجهزتك النهارده.
+                </p>
+            </section>
+
+            <section class="card">
+
+                <div class="section-heading compact">
+                    <div>
+                        <p class="eyebrow" data-i18n="newEntry">تسجيل جديد</p>
+                        <h2 data-i18n="logScreenTime">سجل وقت الشاشة</h2>
+                    </div>
+
+                    <span class="round-icon">⏱️</span>
+                </div>
+
+                <form id="timeForm" class="form-grid">
+
+                    <div>
+                        <label for="deviceInput" data-i18n="deviceLabel">
+                            الجهاز
+                        </label>
+
+                        <select id="deviceInput">
+                            <option value="phone" data-i18n="phone">موبايل</option>
+                            <option value="tablet" data-i18n="tablet">تابلت</option>
+                            <option value="computer" data-i18n="computer">كمبيوتر</option>
+                            <option value="other" data-i18n="other">جهاز آخر</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="categoryInput" data-i18n="categoryLabel">
+                            نوع الاستخدام
+                        </label>
+
+                        <select id="categoryInput">
+                            <option value="social" data-i18n="social">سوشيال ميديا</option>
+                            <option value="games" data-i18n="games">ألعاب</option>
+                            <option value="video" data-i18n="video">فيديو ومشاهدة</option>
+                            <option value="study" data-i18n="study">دراسة</option>
+                            <option value="otherUse" data-i18n="otherUse">استخدام آخر</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="minutesInput" data-i18n="minutesLabel">
+                            عدد الدقائق
+                        </label>
+
+                        <input
+                            id="minutesInput"
+                            type="number"
+                            min="1"
+                            max="1440"
+                            placeholder="مثال: 45"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-action">
+                        <button class="primary-button" type="submit" data-i18n="addTime">
+                            أضف الوقت
+                        </button>
+                    </div>
+
+                </form>
+
+                <p class="message" id="trackerMessage" aria-live="polite"></p>
+
+            </section>
+
+            <section class="cards two-cards">
+
+                <article class="card mini-stat">
+                    <p data-i18n="totalToday">الإجمالي النهارده</p>
+                    <strong id="trackerTotal">٠ د</strong>
+                </article>
+
+                <article class="card mini-stat">
+                    <p data-i18n="entriesToday">عدد التسجيلات</p>
+                    <strong id="entryCount">٠</strong>
+                </article>
+
+            </section>
+
+            <section class="card">
+
+                <div class="section-heading compact">
+                    <h2 data-i18n="todaysEntries">تسجيلات النهارده</h2>
+
+                    <button class="small-button ghost" id="clearToday" type="button" data-i18n="clearEntries">
+                        مسح تسجيلات اليوم
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th data-i18n="deviceLabel">الجهاز</th>
+                                <th data-i18n="categoryLabel">نوع الاستخدام</th>
+                                <th data-i18n="duration">المدة</th>
+                                <th data-i18n="action">إجراء</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="entryList">
+                            <tr>
+                                <td colspan="4" class="empty-cell">
+                                    لا توجد تسجيلات بعد.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+            <p class="footer-note" data-i18n="manualNote">
+                مهم: التسجيل يدوي في هذا النموذج التجريبي، ولا يقرأ استخدام الجهاز تلقائيًا.
+            </p>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
